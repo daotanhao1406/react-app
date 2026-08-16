@@ -1,154 +1,39 @@
-@import "leaflet/dist/leaflet.css";
 @import "tailwindcss";
 
-* {
-  box-sizing: border-box;
+@layer utilities {
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
   margin: 0;
   padding: 0;
-}
-
-html, body, #root {
-  width: 100%;
-  height: 100%;
   overflow: hidden;
-  background: #111114;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
 }
 
-/* ========================
-   Distance label
-======================== */
-.dist-label {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  background: rgba(0, 0, 0, 0.6);
-  padding: 2px 8px;
-  border-radius: 12px;
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-  user-select: none;
-  pointer-events: auto;
-  cursor: pointer;
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.dist-label .label-text {
-  color: inherit;
-}
-
-.dist-label .arrow {
-  display: inline-block;
-  font-size: 16px;
-  line-height: 1;
-  color: inherit;
-}
-
-/* ========================
-   Ring label
-======================== */
-.ring-label {
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 10px;
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-  user-select: none;
-  pointer-events: auto;
-  cursor: pointer;
-}
-
-/* ========================
-   Endpoint dot
-======================== */
-.endpoint-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  border: 2px solid;
-  cursor: pointer;
-}
-
-/* ========================
-   Text annotation
-======================== */
-.text-annotation {
-  font-size: 16px;
-  font-weight: 700;
-  color: #fff;
-  white-space: nowrap;
-  text-shadow: 0 1px 3px rgba(0,0,0,0.8), 0 0 6px rgba(0,0,0,0.5);
-  cursor: pointer;
-  user-select: none;
-  pointer-events: auto;
-  padding: 2px 4px;
-  border-radius: 3px;
-}
-
-/* ========================
-   Leaflet overrides
-======================== */
-.leaflet-container {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-}
-
-.leaflet-marker-icon,
-.leaflet-marker-shadow {
-  background: none !important;
-  border: none !important;
-}
-
-/* Fix leaflet z-index issues with antd */
-.leaflet-pane {
-  z-index: 400;
-}
-
-.leaflet-top,
-.leaflet-bottom {
-  z-index: 401;
-}
-
-/* Antd dark modal overrides */
-.ant-modal-content {
-  background: rgba(22,22,25,0.98) !important;
-}
-
-.ant-modal-header {
-  background: transparent !important;
-  border-bottom: 1px solid rgba(255,255,255,0.08) !important;
-}
-
-.ant-modal-title {
-  color: rgba(255,255,255,0.9) !important;
-}
-
-.ant-modal-footer {
-  border-top: 1px solid rgba(255,255,255,0.08) !important;
-}
-
-.ant-popover-inner {
-  background: rgba(22,22,25,0.98) !important;
-  border: 1px solid rgba(255,255,255,0.1) !important;
-}
-
-.ant-popover-arrow::before,
-.ant-popover-arrow::after {
-  background: rgba(22,22,25,0.98) !important;
-}
-
-/* Antd input overrides */
-.ant-input {
-  background: rgba(255,255,255,0.06) !important;
-  border-color: rgba(255,255,255,0.15) !important;
-  color: rgba(255,255,255,0.9) !important;
-}
-
-.ant-input:focus,
-.ant-input-focused {
-  border-color: rgba(245,158,11,0.6) !important;
-  box-shadow: 0 0 0 2px rgba(245,158,11,0.1) !important;
-}
-
-.ant-input::placeholder {
-  color: rgba(255,255,255,0.25) !important;
+.animate-fadeIn {
+  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
