@@ -76,7 +76,11 @@ export function useGeminiChatRuntime({
         createdAt: new Date(),
       };
 
-      let currentList: ThreadMessageLike[] = [...messages, userMsg, assistantMsg];
+      let currentList: ThreadMessageLike[] = [
+        ...messages,
+        userMsg,
+        assistantMsg,
+      ];
       onUpdateMessages(threadId, currentList);
 
       setIsRunning(true);
@@ -97,8 +101,11 @@ export function useGeminiChatRuntime({
           if (i % 2 === 0 || i === tokens.length - 1) {
             currentList = currentList.map((m) =>
               m.id === assistantMsgId
-                ? { ...m, content: [{ type: "text" as const, text: accumulatedText }] }
-                : m
+                ? {
+                    ...m,
+                    content: [{ type: "text" as const, text: accumulatedText }],
+                  }
+                : m,
             );
             onUpdateMessages(threadId, currentList);
             await delay(Math.floor(Math.random() * 15) + 10);
@@ -114,7 +121,9 @@ export function useGeminiChatRuntime({
     onReload: async () => {
       if (messages.length === 0) return;
 
-      const lastUserMsg = [...messages].reverse().find((m) => m.role === "user");
+      const lastUserMsg = [...messages]
+        .reverse()
+        .find((m) => m.role === "user");
       if (!lastUserMsg) return;
 
       let promptText = "";
@@ -128,12 +137,14 @@ export function useGeminiChatRuntime({
 
       const lastMsg = messages[messages.length - 1];
       const assistantMsgId =
-        lastMsg.role === "assistant" && lastMsg.id ? lastMsg.id : "asst-" + Date.now();
+        lastMsg.role === "assistant" && lastMsg.id
+          ? lastMsg.id
+          : "asst-" + Date.now();
 
       let currentList: ThreadMessageLike[] = messages.map((m) =>
         m.id === assistantMsgId
           ? { ...m, content: [{ type: "text" as const, text: "" }] }
-          : m
+          : m,
       );
 
       if (!messages.some((m) => m.id === assistantMsgId)) {
@@ -167,8 +178,11 @@ export function useGeminiChatRuntime({
           if (i % 2 === 0 || i === tokens.length - 1) {
             currentList = currentList.map((m) =>
               m.id === assistantMsgId
-                ? { ...m, content: [{ type: "text" as const, text: accumulatedText }] }
-                : m
+                ? {
+                    ...m,
+                    content: [{ type: "text" as const, text: accumulatedText }],
+                  }
+                : m,
             );
             onUpdateMessages(threadId, currentList);
             await delay(Math.floor(Math.random() * 15) + 10);
